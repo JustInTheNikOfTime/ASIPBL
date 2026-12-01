@@ -83,7 +83,7 @@ button:focus-visible, [role="radio"]:focus-visible, input:focus-visible {{ outli
 /* ---- annunciator: the one loud element ---- */
 .annun {{ display:grid; grid-template-columns:auto 1fr; gap:1.2rem; align-items:stretch; background:var(--raised);
           border:1px solid var(--rule); border-radius:8px; padding:1.1rem 1.3rem; animation:lightup .9s ease-out 1; }}
-.annun .lamp {{ align-self:start; min-height:4.6rem; display:flex; align-items:center; justify-content:center; min-width:7.5rem; padding:.4rem .9rem;
+.annun .lamp {{ align-self:start; min-height:4.6rem; white-space:nowrap; display:flex; align-items:center; justify-content:center; min-width:7.5rem; padding:.4rem .9rem;
                border:2px solid currentColor; border-radius:4px; font-family:{FONT_TIGHT}; font-weight:700;
                font-size:1.9rem; letter-spacing:.06em; }}
 .annun .head {{ font-family:{FONT_TIGHT}; font-size:1.45rem; color:var(--lit); line-height:1.2; margin:0 0 .35rem 0; }}
