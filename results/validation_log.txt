@@ -1,0 +1,6 @@
+NAV-01 done 213 s
+NAV-02 done 396 s
+NAV-03 done 557 s
+NAV-05 done 699 s
+NAV-04 done 936 s
+ALL DONE 947.3 s

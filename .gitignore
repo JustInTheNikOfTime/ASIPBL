@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/
+results/mc_*
+results/shm_batch_*
+results/report_*.pdf
+results/pytest_full.txt
