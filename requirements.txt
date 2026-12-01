@@ -4,5 +4,5 @@ scipy==1.18.1
 scikit-learn==1.9.0
 streamlit==1.63.0
 plotly==7.0.0
-reportlab==5.1.2
+reportlab==5.1.0  # 5.1.2 needs pillow>=13, which conflicts with streamlit's pillow<13
 pytest==9.2.0
