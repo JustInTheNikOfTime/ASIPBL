@@ -15,8 +15,10 @@ C = dict(void="#0B0B0C", panel="#121214", raised="#19191B", well="#202023", rule
          text="#F2F2F2", sub="#B2B2B6", mute="#85858A", faint="#555559", lit="#FFFFFF",
          caution="#E8B04B", warning="#E5484D")      # amber/red only for alert states, as on a flight deck
 STATE_COLOR = {"GO": C["lit"], "CAUTION": C["caution"], "NO-GO": C["warning"]}
-FONT = '"Bahnschrift", "DIN Alternate", "D-DIN", "Roboto Condensed", "Segoe UI", sans-serif'
-FONT_TIGHT = '"Bahnschrift SemiCondensed", "Bahnschrift", "DIN Condensed", "Roboto Condensed", sans-serif'
+# Bahnschrift ships with Windows (offline use). Barlow (SIL OFL, DIN-like) is the web fallback for Linux hosts such
+# as Streamlit Cloud; it loads from Google Fonts and fails silently offline.
+FONT = '"Bahnschrift", "Barlow", "DIN Alternate", "Segoe UI", sans-serif'
+FONT_TIGHT = '"Bahnschrift SemiCondensed", "Barlow Semi Condensed", "Bahnschrift", "DIN Condensed", sans-serif'
 
 PAGES = {  # id: (label, group, one-line purpose)
     "home": ("Overview", None, ""),
@@ -28,6 +30,7 @@ PAGES = {  # id: (label, group, one-line purpose)
 }
 
 st.markdown(f"""<style>
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap");
 :root {{ --void:{C['void']}; --panel:{C['panel']}; --raised:{C['raised']}; --well:{C['well']}; --rule:{C['rule']};
         --text:{C['text']}; --sub:{C['sub']}; --mute:{C['mute']}; --lit:{C['lit']}; --caution:{C['caution']};
         --warning:{C['warning']}; }}
@@ -35,12 +38,12 @@ html, body, [data-testid="stAppViewContainer"], .stApp {{ background:var(--void)
 [data-testid="stAppViewContainer"] *, [data-testid="stSidebar"] * {{ font-family:{FONT}; }}
 [data-testid="stIconMaterial"], .material-symbols-rounded, [data-testid="stExpanderIcon"] span
   {{ font-family:"Material Symbols Rounded" !important; }}
-[data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer {{ display:none !important; }}
+[data-testid="stToolbarActions"], [data-testid="stAppDeployButton"], [data-testid="stMainMenu"],
+[data-testid="stDecoration"], #MainMenu, footer {{ display:none !important; }}
 [data-testid="stHeader"] {{ background:transparent; }}
-/* the rail is permanent on wide screens; on narrow screens Streamlit's own open/close control stays available */
-@media (min-width: 901px) {{
-  [data-testid="stHeader"], [data-testid="stSidebarCollapseButton"], [data-testid="stSidebarHeader"] {{ display:none !important; }}
-}}
+/* the sidebar open/close controls stay visible at every width: Streamlit remembers a collapsed sidebar,
+   and hiding the controls would leave no way back to navigation */
+[data-testid="stSidebarCollapseButton"] button, [data-testid="stExpandSidebarButton"] {{ color:var(--sub) !important; }}
 .block-container {{ padding-top:2.2rem; max-width:1240px; }}
 p, li, label {{ color:var(--text); font-size:1rem; line-height:1.5; }}
 h1, h2, h3 {{ font-family:{FONT_TIGHT} !important; color:var(--lit); font-weight:600; letter-spacing:.005em; }}
@@ -489,7 +492,7 @@ elif page == "practice":
         annunciator(adv["state"], f"MSF01: {adv['headline']}", f"{adv['action']} Ground truth: {shm.SCENARIOS[b['sid']]['name']}.",
                     figs=(("your call", verdict), ("matches MSF01", "yes" if mine == adv["state"] else "no"),
                           ("true damage", ", ".join(f"element {e}" for e in truth_d) or "none")))
-    st.button("Draw another case", key="primary_newcase", on_click=lambda: st.session_state.pop("blind", None))
+    st.button("Draw another case", key="newcase", on_click=lambda: st.session_state.pop("blind", None))
 
 # =====================================================================================================
 elif page == "lab":
